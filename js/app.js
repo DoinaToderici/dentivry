@@ -16,11 +16,26 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const menuToggle = document.querySelector("[data-menu-toggle]");
   const mobileMenu = document.querySelector("[data-mobile-menu]");
+  const pageBody = document.body;
 
   if (menuToggle && mobileMenu) {
     menuToggle.addEventListener("click", () => {
-      const isHidden = mobileMenu.classList.toggle("hidden");
-      menuToggle.setAttribute("aria-expanded", String(!isHidden));
+      const isOpen = mobileMenu.classList.toggle("mobile-menu-open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      if (pageBody) {
+        pageBody.classList.toggle("mobile-menu-active", isOpen);
+      }
+    });
+
+    const mobileLinks = mobileMenu.querySelectorAll("a[href^=\"#\"]");
+    mobileLinks.forEach((link) => {
+      link.addEventListener("click", () => {
+        mobileMenu.classList.remove("mobile-menu-open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        if (pageBody) {
+          pageBody.classList.remove("mobile-menu-active");
+        }
+      });
     });
   }
 

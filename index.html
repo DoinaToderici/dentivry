@@ -5,6 +5,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title></title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="css/style.css">
   <link
@@ -12,7 +15,6 @@
     href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css"
   />
   <meta name="description" content="">
-
   <meta property="og:title" content="">
   <meta property="og:type" content="">
   <meta property="og:url" content="">
@@ -30,16 +32,17 @@
 <body id="top" class="relative antialiased overflow-x-hidden">
   <header class="pt-20">
     <div class="fixed inset-x-0 top-0 z-50 border-b border-slate-200 bg-white backdrop-blur">
-      <div class="navigation mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+      <div class="navigation mx-auto flex max-w-screen-2xl items-center justify-between px-[30px] py-4">
       <a href="#" class="flex items-center gap-3">
-        <img src="img/logo.png" alt="Cabinet dentaire Bellaiche" class="h-12 w-auto">
+        <img src="img/logo-dentivry-cropped.svg" alt="Cabinet dentaire Bellaiche" class="h-10 w-auto">
       </a>
       <nav class="flex items-center gap-8 max-md:hidden">
-        <a href="#about" class="text-sm font-semibold uppercase tracking-wider text-black/70">À propos</a>
-        <a href="#practitioners" class="text-sm font-semibold uppercase tracking-wider text-black/70">Nos praticiens</a>
-        <a href="#practical-info" class="text-sm font-semibold uppercase tracking-wider text-black/70">Info pratique</a>
+        <a href="#about" class="uppercase tracking-wider text-black/70 font-['Roboto'] text-[16px] font-[300] leading-[1.65]">À propos</a>
+        <a href="#practitioners" class="uppercase tracking-wider text-black/70 font-['Roboto'] text-[16px] font-[300] leading-[1.65]">Nos praticiens</a>
+        <a href="#services" class="uppercase tracking-wider text-black/70 font-['Roboto'] text-[16px] font-[300] leading-[1.65]">Services</a>
+        <a href="#practical-info" class="uppercase tracking-wider text-black/70 font-['Roboto'] text-[16px] font-[300] leading-[1.65]">Info pratique</a>
         <a
-          href="https://www.doctolib.com"
+          href="https://www.doctolib.fr/cabinet-dentaire/ivry-sur-seine/dentivry-cabinet-dentaire-ivry-sur-seine"
           class="flex items-center transition cursor-pointer h-10 w-20"
           target="_blank"
           rel="noopener noreferrer"
@@ -59,19 +62,12 @@
         </svg>
       </button>
       </div>
-      <div class="border-t border-slate-200 bg-white md:hidden">
-        <div class="mx-auto flex max-w-6xl flex-col gap-4 px-6 py-4 hidden" data-mobile-menu>
-        <a href="#about" class="text-sm font-semibold uppercase tracking-wider text-black/70">À propos</a>
-        <a href="#practitioners" class="text-sm font-semibold uppercase tracking-wider text-black/70">Nos praticiens</a>
-        <a href="#practical-info" class="text-sm font-semibold uppercase tracking-wider text-black/70">Info pratique</a>
-        <a
-          href="https://www.doctolib.com"
-          class="flex items-center transition cursor-pointer h-6 w-20"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img class="h-auto w-auto" src="https://dr-bellaiche-arnold.chirurgiens-dentistes.fr/wp-content/uploads/logo-doctolib-Dentiste-KB-RDV.jpg" alt="doctolib">
-        </a>
+      <div class="fixed left-0 right-0 top-full z-40 h-[calc(100vh-100%)] border-t border-slate-200 bg-white md:hidden opacity-0 pointer-events-none translate-y-2 transition duration-200 ease-out" data-mobile-menu>
+        <div class="mx-auto flex h-full max-w-screen-2xl flex-col gap-8 px-[30px] pt-10 pb-8">
+          <a href="#about" class="uppercase tracking-wider text-black/70 font-['Roboto'] text-[16px] font-[300] leading-[1.65]">À propos</a>
+          <a href="#practitioners" class="uppercase tracking-wider text-black/70 font-['Roboto'] text-[16px] font-[300] leading-[1.65]">Nos praticiens</a>
+          <a href="#services" class="uppercase tracking-wider text-black/70 font-['Roboto'] text-[16px] font-[300] leading-[1.65]">Services</a>
+          <a href="#practical-info" class="uppercase tracking-wider text-black/70 font-['Roboto'] text-[16px] font-[300] leading-[1.65]">Info pratique</a>
         </div>
       </div>
     </div>
@@ -80,7 +76,7 @@
         class="h-full w-full object-cover"
         autoplay
         muted
-        loop
+            loop
         playsinline
         preload="metadata"
         poster="img/logo.png">
@@ -93,112 +89,127 @@
 
   <main>
 
-<section id="about" class="flex flex-col gap-16 lg:gap-20 mx-auto w-full max-w-6xl px-6 xl:px-0 py-12 lg:py-18">
+<section id="about" class="flex flex-col gap-16 lg:gap-20 mx-auto w-full max-w-screen-2xl px-[30px] py-12 lg:py-18">
   <div class="about flex flex-col gap-8 lg:gap-12">
-    <div class="flex flex-col gap-4 text-left lg:flex-row lg:items-center lg:items-start lg:gap-[30px]">
-      <p class="w-full rounded-[20px] bg-[#c08e2c] p-6 text-sm leading-relaxed text-white sm:text-base lg:w-[70%]">
+    <div class="flex flex-col gap-4 text-left lg:flex-row lg:items-stretch lg:gap-[30px]">
+      <p class="h-auto w-full rounded-[20px] bg-[#c08e2c] p-6 text-white lg:w-[60%] font-['Roboto'] text-[18px] font-[300] leading-[1.65]">
         Nous avons le plaisir de vous accueillir et de vous présenter notre cabinet dentaire
-        situé au Kremlin-Bicêtre (Val-de-Marne), tout près de la Porte d’Italie (75013).
-        L’activité du cabinet dentaire Bellaiche est essentiellement tournée vers l’implantologie
+        situé au 91 Avenue de Verdun, 94200 Ivry-sur-Seine.
+        L’activité du cabinet dentaire Dentivry est essentiellement tournée vers l’implantologie
         dentaire, la chirurgie dentaire, la chirurgie implantaire, l’orthodontie adultes et
         enfants et la dentisterie esthétique.
       </p>
-      <h2 class="w-full text-3xl font-semibold text-black/70 lg:w-[30%]">Une équipe <span class="text-[#c08e2c]">au service</span> de votre sourire</h2>
-    </div>
-
-    <!-- slider -->
-    <div class="mx-auto w-full max-w-6xl">
-      <div class="swiper mySwiper w-full overflow-hidden">
-        <div class="swiper-wrapper w-full">
-          <div class="swiper-slide">
-            <img
-              src="https://dr-bellaiche-arnold.chirurgiens-dentistes.fr/wp-content/uploads/Couloir-Cabinet-Bellaiche.jpg"
-              alt="Salle de soins"
-              class="h-64 w-full rounded-md object-cover"
-            />
-          </div>
-          <div class="swiper-slide">
-            <img
-              src="https://dr-bellaiche-arnold.chirurgiens-dentistes.fr/wp-content/uploads/Espace-de-radiologie-dentaire.jpg"
-              alt="Matériel dentaire"
-              class="h-64 w-full rounded-md object-cover"
-            />
-          </div>
-          <div class="swiper-slide">
-            <img
-              src="https://dr-bellaiche-arnold.chirurgiens-dentistes.fr/wp-content/uploads/Espace-de-soins-Cabinet-Bellaiche-2.jpg"
-              alt="Accueil cabinet"
-              class="h-64 w-full rounded-md object-cover"
-            />
-          </div>
-          <div class="swiper-slide">
-            <img
-              src="https://dr-bellaiche-arnold.chirurgiens-dentistes.fr/wp-content/uploads/Espace-de-radiologie-dentaire.jpg"
-              alt="Équipe médicale"
-              class="h-64 w-full rounded-md object-cover"
-            />
-          </div>
-        </div>
-        <div class="swiper-pagination"></div>
-        <div class="swiper-button-prev slider-arrow"></div>
-        <div class="swiper-button-next slider-arrow"></div>
-      </div>
+      <h2 class="w-full text-black/70 lg:w-[40%] font-['Roboto'] text-[40px] font-[300] leading-[1.65]">Bienvenue au <br/><span class="text-[#c08e2c] font-['Roboto'] text-[40px] font-[300] leading-[1.65]">cabinet dentaire</span><br>Dentivry</h2>
     </div>
   </div>
+</section>
+
+<!-- slider full width -->
+<div class="my-8 w-full px-[30px]">
+  <div class="swiper mySwiper w-full overflow-hidden">
+    <div class="swiper-wrapper w-full">
+      <div class="swiper-slide">
+        <img
+          src="https://dr-bellaiche-arnold.chirurgiens-dentistes.fr/wp-content/uploads/Couloir-Cabinet-Bellaiche.jpg"
+          alt="Salle de soins"
+          class="w-full object-cover"
+        />
+      </div>
+      <div class="swiper-slide">
+        <img
+          src="https://dr-bellaiche-arnold.chirurgiens-dentistes.fr/wp-content/uploads/Espace-de-radiologie-dentaire.jpg"
+          alt="Matériel dentaire"
+          class="w-full object-cover"
+        />
+      </div>
+      <div class="swiper-slide">
+        <img
+          src="https://dr-bellaiche-arnold.chirurgiens-dentistes.fr/wp-content/uploads/Espace-de-soins-Cabinet-Bellaiche-2.jpg"
+          alt="Accueil cabinet"
+          class="w-full object-cover"
+        />
+      </div>
+      <div class="swiper-slide">
+        <img
+          src="https://dr-bellaiche-arnold.chirurgiens-dentistes.fr/wp-content/uploads/Espace-de-radiologie-dentaire.jpg"
+          alt="Équipe médicale"
+          class="w-full object-cover"
+        />
+      </div>
+    </div>
+    <div class="swiper-pagination"></div>
+    <div class="swiper-button-prev slider-arrow"></div>
+    <div class="swiper-button-next slider-arrow"></div>
+  </div>
+</div>
+
+<section class="flex flex-col gap-16 lg:gap-20 mx-auto w-full max-w-screen-2xl px-[30px] pb-12 lg:pb-18">
   <div id="practitioners" class="practitioners flex flex-col gap-8 lg:gap-12">
-    <h2 class="text-center text-3xl font-semibold text-black/70">
-       <span class="text-[#c08e2c]">Nos praticiens : </span>Drs Arnold Bellaiche, Bernard Bellaiche, Jolien Carrebrouck, Camélia Kassouri, Rachel Roua, Téhila Stioui, Loubna El Layty et Victor Lombard –
+    <h2 class="text-center text-black/70 font-['Roboto'] text-[40px] font-[300] leading-[1.65]">
+       Drs Yaniv DANINO, Minh VO, Elena ZARKA – <span class="text-[#c08e2c] font-['Roboto'] text-[40px] font-[300] leading-[1.65]">Dentistes au Dentivry - Cabinet Dentaire</span>
     </h2>
-    <p class="mx-auto max-w-3xl text-center text-sm leading-relaxed sm:text-base">
-      Une équipe pluridisciplinaire dédiée à la chirurgie dentaire, l’implantologie, l’orthodontie
-      et la dentisterie esthétique, pour un accompagnement sur-mesure.
+    <p class="mx-auto max-w-3xl text-center font-['Roboto'] text-[16px] font-[300] leading-[1.65]">
+      Notre cabinet est composé de plusieurs praticiens dont chaque chirurgien-dentiste
+      vous apporte son expertise pour une prise en charge adaptée
     </p>
-    <div class="grid grid-cols-1 gap-4 lg:grid-cols-3 lg:gap-4">
-      <div class="relative overflow-hidden">
-        <div class="pointer-events-none absolute bottom-0 left-0 h-1/2 w-full bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
-        <img
-          src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=1200&q=80"
-          alt="Orthodontie"
-          class="h-[420px] w-full object-cover"
-        />
-        <h3 class="absolute bottom-4 left-4 text-lg font-semibold text-white">Orthodontie</h3>
-      </div>
-      <div class="relative overflow-hidden">
-        <div class="pointer-events-none absolute bottom-0 left-0 h-1/2 w-full bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
-        <img
-          src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=1200&q=80"
-          alt="Orthodontie"
-          class="h-[420px] w-full object-cover"
-        />
-        <h3 class="absolute bottom-4 left-4 text-lg font-semibold text-white">Orthodontie</h3>
-      </div>
-      <div class="relative overflow-hidden">
-        <div class="pointer-events-none absolute bottom-0 left-0 h-1/2 w-full bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
-        <img
-          src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=1200&q=80"
-          alt="Orthodontie"
-          class="h-[420px] w-full object-cover"
-        />
-        <h3 class="absolute bottom-4 left-4 text-lg font-semibold text-white">Orthodontie</h3>
-      </div>
-      <div class="relative overflow-hidden">
-        <div class="pointer-events-none absolute bottom-0 left-0 h-1/2 w-full bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
-        <img
-          src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=1200&q=80"
-          alt="Orthodontie"
-          class="h-[420px] w-full object-cover"
-        />
-        <h3 class="absolute bottom-4 left-4 text-lg font-semibold text-white">Orthodontie</h3>
-      </div>
-      <div class="flex h-fit w-full items-center justify-center rounded-[20px] bg-[#c08e2c] p-[30px] text-center text-sm leading-relaxed text-white sm:text-base">
-        Des soins complets, de la prévention aux traitements spécialisés, pensés pour chaque
-        patient.
+  </div>
 
-        Des soins complets, de la prévention aux traitements spécialisés, pensés pour chaque
-        patient.
-      </div>
+  <div id="services" class="grid grid-cols-1 gap-4 lg:grid-cols-3 lg:gap-4">
+    <div class="relative overflow-hidden">
+    <div class="pointer-events-none absolute bottom-0 left-0 h-3/4 w-full bg-gradient-to-t from-[#c08e2c]/70 via-[#c08e2c]/20 to-transparent"></div>
+      <img
+        src="https://dr-bellaiche-arnold.chirurgiens-dentistes.fr/wp-content/uploads/Implantologie-dentaire-Dentiste-KB.jpg"
+        alt="Implantologie dentaire"
+        class="h-auto max-h-[465px] w-full object-cover"
+      />
+    <h3  class="absolute bottom-6 left-6 text-white font-['Roboto'] text-[24px] font-[500] leading-[1.5]"><strong class="font-[900]">Implantologie</strong><br>
+        dentaire</h3>
+    </div>
+    <div class="relative overflow-hidden">
+    <div class="pointer-events-none absolute bottom-0 left-0 h-3/4 w-full bg-gradient-to-t from-[#c08e2c]/70 via-[#c08e2c]/20 to-transparent"></div>
+      <img
+        src="https://dr-bellaiche-arnold.chirurgiens-dentistes.fr/wp-content/uploads/Prothese-dentaire-Dentiste-KB.jpg"
+        alt="Prothèse dentaire"
+        class="h-auto max-h-[465px] w-full object-cover"
+      />
+      <h3  class="absolute bottom-6 left-6 text-white font-['Roboto'] text-[24px] font-[500] leading-[1.5]"><strong class="font-[900]">Prothèse</strong><br>
+        dentaire</h3>
+    </div>
+    <div class="relative overflow-hidden">
+    <div class="pointer-events-none absolute bottom-0 left-0 h-3/4 w-full bg-gradient-to-t from-[#c08e2c]/70 via-[#c08e2c]/20 to-transparent"></div>
+      <img
+        src="https://dr-bellaiche-arnold.chirurgiens-dentistes.fr/wp-content/uploads/Eclaircissement-dentaire-Dentiste-KB.jpg"
+        alt="Éclaircissement dentaire"
+        class="h-auto max-h-[465px] w-full object-cover"
+      />
+      <h3  class="absolute bottom-6 left-6 text-white font-['Roboto'] text-[24px] font-[500] leading-[1.5]"><strong class="font-[900]">Éclaircissement</strong><br>
+        dentaire</h3>
+    </div>
+    <div class="relative overflow-hidden">
+    <div class="pointer-events-none absolute bottom-0 left-0 h-3/4 w-full bg-gradient-to-t from-[#c08e2c]/70 via-[#c08e2c]/20 to-transparent"></div>
+      <img
+        src="https://dr-bellaiche-arnold.chirurgiens-dentistes.fr/wp-content/uploads/orthodontie-adultes-enfants-dr-haim-ritter.jpg"
+        alt="Orthodontie adulte et enfant"
+        class="h-auto max-h-[465px] w-full object-cover"
+      />
+      <h3  class="absolute bottom-6 left-6 text-white font-['Roboto'] text-[24px] font-[500] leading-[1.5]"><strong class="font-[900]">Orthodontie </strong><br>
+        adulte et enfant</h3>
+    </div>
+    <div class="relative overflow-hidden">
+      <div class="pointer-events-none absolute bottom-0 left-0 h-3/4 w-full bg-gradient-to-t from-[#c08e2c]/70 via-[#c08e2c]/20 to-transparent"></div>
+      <img
+        src="https://dr-bellaiche-arnold.chirurgiens-dentistes.fr/wp-content/uploads/Pedodontie-KB-Dentiste-KB-1.jpg"
+        alt="Pédodontie soins dentaires pour enfant"
+        class="h-auto max-h-[465px] w-full object-cover"
+      />
+      <h3  class="absolute bottom-6 left-6 text-white font-['Roboto'] text-[24px] font-[500] leading-[1.5]"><strong class="font-[900]">Pédodontie</strong><br>
+
+        soins dentaires pour enfant</h3>
     </div>
   </div>
+
+  </div>
+
 
 
   <div class="fixed bottom-6 right-6 z-50 flex items-center gap-3">
@@ -213,7 +224,7 @@
       </svg>
     </a>
     <a
-      href="tel:650346804"
+      href="tel:+33146700341"
       class="flex h-12 w-12 items-center justify-center rounded-full bg-[#107ACA] text-white shadow-lg transition hover:bg-[#0e6db6]"
       aria-label="Appeler"
     >
@@ -224,26 +235,26 @@
   </div>
   <div class="fixed bottom-6 left-6 z-50">
     <a
-      href="https://www.doctolib.com"
+      href="https://www.doctolib.fr/cabinet-dentaire/ivry-sur-seine/dentivry-cabinet-dentaire-ivry-sur-seine"
       class="flex h-12 items-center gap-2 text-white rounded-full  bg-[#107ACA]  px-4 shadow-lg transition hover:bg-[#0e6db6]"
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Doctolib"
     >
-      <span class="max-sm:hidden">Prendre rendez-vous</span>
+      <span class="max-sm:hidden font-['Roboto'] text-[16px] font-[300] leading-[1.65]">Prendre rendez-vous</span>
       <img class="h-5 w-auto" src="https://pro.doctolib.fr/external_button/doctolib-white-transparent.png" alt="doctolib">
     </a>
   </div>
 </section>
     <div id="practical-info" class="bg-[#f3f3f3] py-[30px] text-black">
-    <div class="mx-auto flex w-full max-w-6xl justify-center px-6 xl:px-0">
+    <div class="mx-auto flex w-full max-w-screen-2xl justify-center px-[30px]">
       <div class="w-full text-center md:w-[40%]">
-        <h4 class="text-lg font-semibold">Informations pratiques</h4>
-        <p class="mt-4 text-base leading-relaxed">
-          Le Cabinet dentaire Bellaiche est situé 1er étage, avec ascenseur.
-          Parking à proximité dans le centre commercial OKABE.
-          Métro – Le Kremlin-Bicêtre (ligne 7)
-          Bus – Roger Salengro – Fontainebleau (ligne 125)
+        <h4 class="font-['Roboto'] text-[40px] font-[300] leading-[1.65]">Informations pratiques</h4>
+        <p class="mt-4 font-['Roboto'] text-[16px] font-[300] leading-[1.65]">
+          Le Cabinet dentaire Dentivry est situé au rez-de-chaussée de 91 Avenue de Verdun, 94200 Ivry-sur-Seine.<br>
+          Parking public - 78 Rue Hoche, Ivry-sur-Seine,(dans le centre commercial Auchan).<br>
+          Métro - Pierre et Marie Curie (ligne 7)<br>
+          Bus - Cimetiere Parisien - Place Du General De Gaulle (ligne 183)
         </p>
       </div>
     </div>
@@ -253,7 +264,7 @@
           loading="lazy"
           allowfullscreen
           referrerpolicy="no-referrer-when-downgrade"
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3239.673842409744!2d2.358947076849646!3d48.81400650382839!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47e6717f9b577b23%3A0xa7684ac5049d4109!2sDentiste%20Bellaiche%2C%20Implant%2C%20Facette%2C%20Laser%2C%20Kremlin-Bic%C3%AAtre!5e1!3m2!1sfr!2sfr!4v1771939092957!5m2!1sfr!2sfr">
+          src="https://www.google.com/maps?q=91%20Avenue%20de%20Verdun%2C%2094200%20Ivry-sur-Seine&output=embed">
         </iframe>
       </div>
     </div>

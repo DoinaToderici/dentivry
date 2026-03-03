@@ -89,8 +89,32 @@ body {
   overflow-x: hidden;
 }
 
+/* Offset anchor jumps for the fixed header */
+[id] {
+  scroll-margin-top: 96px;
+}
+
+.max-w-screen-2xl {
+  max-width: 1456px !important;
+}
+
+
 html {
   scroll-behavior: smooth;
+}
+
+.mobile-menu-open {
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  transform: translateY(0) !important;
+}
+
+@media (max-width: 767px) {
+  .mobile-menu-active .scroll-top-btn {
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transform: translateY(6px) !important;
+  }
 }
 
 
