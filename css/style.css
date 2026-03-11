@@ -109,6 +109,13 @@ html {
   transform: translateY(0) !important;
 }
 
+/* Force l'affichage du menu déroulant au survol sur desktop */
+@media (min-width: 768px) {
+  .group:hover .group-hover\:block {
+    display: block !important;
+  }
+}
+
 @media (max-width: 767px) {
   .mobile-menu-active .scroll-top-btn {
     opacity: 0 !important;
@@ -180,7 +187,7 @@ html {
 
 .hidden,
 [hidden] {
-  display: none !important;
+  display: none;
 }
 
 /*

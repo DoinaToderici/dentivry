@@ -43,16 +43,26 @@ document.addEventListener("DOMContentLoaded", () => {
   const updateActiveLinks = (path) => {
     const filename = path.split('/').pop() || 'index.html';
     const allLinks = document.querySelectorAll("nav a, [data-mobile-menu] a");
+    const servicePages = ['implantologie.html', 'prothese.html', 'eclaircissement.html', 'orthodontie.html', 'pedodontie.html'];
 
     allLinks.forEach(link => {
       const href = link.getAttribute('href');
+
       // On compare le href avec le nom de fichier actuel
       if (href === filename || (filename === 'index.html' && href === '#')) {
+        link.classList.remove('text-black/70', 'text-black/60');
+        link.classList.add('text-[#c08e2c]');
+      } else if (href === 'services.html' && servicePages.includes(filename)) {
+        // Garder "Services" actif si on est sur une page de service
         link.classList.remove('text-black/70');
         link.classList.add('text-[#c08e2c]');
       } else if (href && !href.startsWith('http') && !href.startsWith('tel:') && !href.startsWith('mailto:')) {
         link.classList.remove('text-[#c08e2c]');
-        link.classList.add('text-black/70');
+        if (link.closest('.pl-4')) {
+          link.classList.add('text-black/60');
+        } else {
+          link.classList.add('text-black/70');
+        }
       }
     });
   };
