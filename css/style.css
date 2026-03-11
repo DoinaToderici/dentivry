@@ -111,9 +111,13 @@ html {
 
 /* Force l'affichage du menu déroulant au survol sur desktop */
 @media (min-width: 768px) {
-  .group:hover .group-hover\:block {
+  .group:hover .group-hover\:block:not(.force-hidden) {
     display: block !important;
   }
+}
+
+.force-hidden {
+  display: none !important;
 }
 
 @media (max-width: 767px) {

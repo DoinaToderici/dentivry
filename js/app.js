@@ -52,7 +52,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (href === filename || (filename === 'index.html' && href === '#')) {
         link.classList.remove('text-black/70', 'text-black/60');
         link.classList.add('text-[#c08e2c]');
-      } else if (href === 'services.html' && servicePages.includes(filename)) {
+      } else if (href && href.includes('#services-section') && servicePages.includes(filename)) {
         // Garder "Services" actif si on est sur une page de service
         link.classList.remove('text-black/70');
         link.classList.add('text-[#c08e2c]');
@@ -67,8 +67,28 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   };
 
+  // --- Helper Functions ---
+  const smoothScrollTo = (target) => {
+    if (!target) return;
+    const header = document.querySelector('header .fixed');
+    const headerHeight = header ? header.offsetHeight : 0;
+    const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - headerHeight;
+
+    window.scrollTo({
+      top: targetPosition,
+      behavior: 'smooth'
+    });
+  };
+
   const handleNavigation = async (url, pushState = true) => {
     try {
+      // Masquer le menu déroulant avant la navigation
+      const dropdown = document.querySelector(".group .group-hover\\:block, .group [class*='group-hover:block']");
+      if (dropdown) {
+        dropdown.classList.add("force-hidden");
+        dropdown.style.display = "none";
+      }
+
       // Pour éviter les problèmes avec fetch sur des chemins relatifs bizarres
       const targetUrl = url.startsWith('/') ? url : `/${url}`;
       const response = await fetch(url);
@@ -91,7 +111,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
         updateActiveLinks(url);
         initSwiper();
-        window.scrollTo(0, 0);
+        // window.scrollTo(0, 0); // Commenté pour permettre le scroll vers l'ancre si nécessaire
+        if (!url.includes("#")) {
+          window.scrollTo(0, 0);
+        }
 
         // Fermer le menu mobile si ouvert
         if (mobileMenu) {
@@ -114,13 +137,69 @@ document.addEventListener("DOMContentLoaded", () => {
     const link = e.target.closest("a");
     if (!link) return;
 
+    // Gestion de la disparition du sous-menu Services
+    const dropdown = document.querySelector(".group .group-hover\\:block, .group [class*='group-hover:block']");
+    if (dropdown) {
+      const hrefAttr = link.getAttribute("href");
+      const isServiceLink = hrefAttr && (hrefAttr.includes("#services-section") || link.closest(".group .group-hover\\:block") || link.closest(".group [class*='group-hover:block']"));
+      if (isServiceLink) {
+        dropdown.classList.add("force-hidden");
+        // Forcer le masquage immédiat
+        dropdown.style.display = "none";
+
+        // S'assurer que le menu mobile se ferme aussi
+        if (mobileMenu && mobileMenu.classList.contains("mobile-menu-open")) {
+          mobileMenu.classList.remove("mobile-menu-open");
+          if (menuToggle) menuToggle.setAttribute("aria-expanded", "false");
+          if (pageBody) pageBody.classList.remove("mobile-menu-active");
+        }
+      }
+    }
+
     const href = link.getAttribute("href");
     const target = link.getAttribute("target");
 
     // Intercepter uniquement les liens internes qui ne sont pas des ancres ou des liens spéciaux
-    if (href && !href.startsWith("http") && !href.startsWith("tel:") && !href.startsWith("mailto:") && !href.startsWith("#") && target !== "_blank") {
-      e.preventDefault();
-      handleNavigation(href);
+    if (href && !href.startsWith("http") && !href.startsWith("tel:") && !href.startsWith("mailto:") && target !== "_blank") {
+      // Masquer le menu déroulant lors d'un clic sur un lien interne
+      const dropdown = document.querySelector(".group .group-hover\\:block, .group [class*='group-hover:block']");
+      if (dropdown) {
+        dropdown.classList.add("force-hidden");
+        dropdown.style.display = "none";
+      }
+
+      if (href.includes("#")) {
+        const [path, hash] = href.split("#");
+        const currentPath = window.location.pathname.split("/").pop() || "index.html";
+        let targetPath = path || "index.html";
+
+        // Normaliser index.html
+        if (targetPath === "") targetPath = "index.html";
+
+        if (targetPath === currentPath || (targetPath === "index.html" && (currentPath === "" || currentPath === "index.html"))) {
+          // Même page, défilement vers l'ancre
+          e.preventDefault();
+          const targetElement = document.querySelector(hash.startsWith("#") ? hash : `#${hash}`);
+          if (targetElement) {
+            smoothScrollTo(targetElement);
+          }
+        } else {
+          // Page différente avec ancre, laisser la navigation classique ou gérer via handleNavigation
+          // Pour simplifier le SPA avec ancre :
+          e.preventDefault();
+          handleNavigation(targetPath).then(() => {
+            setTimeout(() => {
+              const targetElement = document.querySelector(hash.startsWith("#") ? hash : `#${hash}`);
+              if (targetElement) {
+                smoothScrollTo(targetElement);
+              }
+            }, 300); // Augmenté un peu pour s'assurer que le contenu est là
+          });
+        }
+      } else {
+        e.preventDefault();
+        handleNavigation(href);
+      }
     }
   });
 
@@ -141,6 +220,24 @@ document.addEventListener("DOMContentLoaded", () => {
       menuToggle.setAttribute("aria-expanded", String(isOpen));
       if (pageBody) {
         pageBody.classList.toggle("mobile-menu-active", isOpen);
+      }
+    });
+  }
+
+  // Réactiver le sous-menu au mouseleave sur desktop
+  const menuGroup = document.querySelector(".group");
+  if (menuGroup) {
+    const handleMouseLeave = () => {
+      const dropdown = menuGroup.querySelector(".group-hover\\:block, [class*='group-hover:block']");
+      if (dropdown) {
+        dropdown.classList.remove("force-hidden");
+        dropdown.style.removeProperty("display");
+      }
+    };
+    menuGroup.addEventListener("mouseleave", handleMouseLeave);
+    document.addEventListener("mousedown", (e) => {
+      if (!menuGroup.contains(e.target)) {
+        handleMouseLeave();
       }
     });
   }
