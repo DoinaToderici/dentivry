@@ -89,6 +89,24 @@ body {
   overflow-x: hidden;
 }
 
+/* Contact pages: no extra page bottom gap + contact section clearance for sticky CTA */
+body.has-contact-service {
+  padding-bottom: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+body.has-contact-service .contact-service {
+  padding-top: 2.5rem !important;
+  padding-bottom: 5.5rem !important;
+  background-position: center;
+}
+
+@media (min-width: 768px) {
+  body.has-contact-service .contact-service {
+    padding-bottom: 5rem !important;
+  }
+}
+
 /* Offset anchor jumps for the fixed header */
 [id] {
   scroll-margin-top: 96px;
