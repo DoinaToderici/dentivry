@@ -140,9 +140,8 @@ document.addEventListener("DOMContentLoaded", () => {
     // Gestion de la disparition du sous-menu Services
     const dropdown = document.querySelector(".group .group-hover\\:block, .group [class*='group-hover:block']");
     if (dropdown) {
-      const hrefAttr = link.getAttribute("href");
-      const isServiceLink = hrefAttr && (hrefAttr.includes("#services-section") || link.closest(".group .group-hover\\:block") || link.closest(".group [class*='group-hover:block']"));
-      if (isServiceLink) {
+      const isDropdownItem = link.closest(".group .group-hover\\:block, .group [class*='group-hover:block']");
+      if (isDropdownItem) {
         dropdown.classList.add("force-hidden");
         // Forcer le masquage immédiat
         dropdown.style.display = "none";
@@ -161,13 +160,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Intercepter uniquement les liens internes qui ne sont pas des ancres ou des liens spéciaux
     if (href && !href.startsWith("http") && !href.startsWith("tel:") && !href.startsWith("mailto:") && target !== "_blank") {
-      // Masquer le menu déroulant lors d'un clic sur un lien interne
-      const dropdown = document.querySelector(".group .group-hover\\:block, .group [class*='group-hover:block']");
-      if (dropdown) {
-        dropdown.classList.add("force-hidden");
-        dropdown.style.display = "none";
-      }
-
       if (href.includes("#")) {
         const [path, hash] = href.split("#");
         const currentPath = window.location.pathname.split("/").pop() || "index.html";
@@ -234,6 +226,7 @@ document.addEventListener("DOMContentLoaded", () => {
         dropdown.style.removeProperty("display");
       }
     };
+    menuGroup.addEventListener("mouseenter", handleMouseLeave);
     menuGroup.addEventListener("mouseleave", handleMouseLeave);
     document.addEventListener("mousedown", (e) => {
       if (!menuGroup.contains(e.target)) {
