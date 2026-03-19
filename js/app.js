@@ -50,19 +50,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
       // On compare le href avec le nom de fichier actuel
       if (href === filename || (filename === 'index.html' && href === '#')) {
-        link.classList.remove('text-black/70', 'text-black/60');
-        link.classList.add('text-[#c08e2c]');
+        link.classList.remove('text-[#111111]');
+        link.classList.add('text-[#111111]');
       } else if (href && href.includes('#services-section') && servicePages.includes(filename)) {
         // Garder "Services" actif si on est sur une page de service
-        link.classList.remove('text-black/70');
-        link.classList.add('text-[#c08e2c]');
+        link.classList.remove('text-[#111111]');
+        link.classList.add('text-[#111111]');
       } else if (href && !href.startsWith('http') && !href.startsWith('tel:') && !href.startsWith('mailto:')) {
-        link.classList.remove('text-[#c08e2c]');
-        if (link.closest('.pl-4')) {
-          link.classList.add('text-black/60');
-        } else {
-          link.classList.add('text-black/70');
-        }
+        link.classList.remove('text-[#111111]');
+        link.classList.add('text-[#111111]');
       }
     });
   };
