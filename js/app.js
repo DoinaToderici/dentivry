@@ -1,8 +1,6 @@
 document.addEventListener("DOMContentLoaded", () => {
   const mainContent = document.querySelector("main");
   const pageBody = document.body;
-  const menuToggle = document.querySelector("[data-menu-toggle]");
-  const mobileMenu = document.querySelector("[data-mobile-menu]");
 
   // --- Functions ---
 
@@ -76,6 +74,44 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   };
 
+  const getMenuElements = () => {
+    return {
+      menuToggle: document.querySelector("[data-menu-toggle]"),
+      mobileMenu: document.querySelector("[data-mobile-menu]"),
+    };
+  };
+
+  const closeMobileMenu = () => {
+    const { menuToggle, mobileMenu } = getMenuElements();
+    if (!mobileMenu) return;
+    mobileMenu.classList.remove("mobile-menu-open");
+    if (menuToggle) menuToggle.setAttribute("aria-expanded", "false");
+    if (pageBody) pageBody.classList.remove("mobile-menu-active");
+  };
+
+  const setupMenuGroupListeners = () => {
+    const menuGroup = document.querySelector(".group");
+    if (!menuGroup || menuGroup.dataset.menuBound === "true") return;
+
+    const handleMouseLeave = () => {
+      const dropdown = menuGroup.querySelector(".group-hover\\:block, [class*='group-hover:block']");
+      if (dropdown) {
+        dropdown.classList.remove("force-hidden");
+        dropdown.style.removeProperty("display");
+      }
+    };
+
+    menuGroup.addEventListener("mouseenter", handleMouseLeave);
+    menuGroup.addEventListener("mouseleave", handleMouseLeave);
+    document.addEventListener("mousedown", (e) => {
+      if (!menuGroup.contains(e.target)) {
+        handleMouseLeave();
+      }
+    });
+
+    menuGroup.dataset.menuBound = "true";
+  };
+
   const handleNavigation = async (url, pushState = true) => {
     try {
       // Masquer le menu déroulant avant la navigation
@@ -85,8 +121,6 @@ document.addEventListener("DOMContentLoaded", () => {
         dropdown.style.display = "none";
       }
 
-      // Pour éviter les problèmes avec fetch sur des chemins relatifs bizarres
-      const targetUrl = url.startsWith('/') ? url : `/${url}`;
       const response = await fetch(url);
       if (!response.ok) throw new Error("Page not found");
 
@@ -94,10 +128,22 @@ document.addEventListener("DOMContentLoaded", () => {
       const parser = new DOMParser();
       const doc = parser.parseFromString(html, "text/html");
 
+      const newHeader = doc.querySelector("header");
       const newMain = doc.querySelector("main");
+      const newBody = doc.body;
       const newTitle = doc.title;
 
       if (newMain && mainContent) {
+        const currentHeader = document.querySelector("header");
+        if (newHeader && currentHeader) {
+          currentHeader.className = newHeader.className;
+          currentHeader.innerHTML = newHeader.innerHTML;
+        }
+
+        if (newBody && pageBody) {
+          pageBody.className = newBody.className;
+        }
+
         mainContent.innerHTML = newMain.innerHTML;
         document.title = newTitle;
 
@@ -113,11 +159,8 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         // Fermer le menu mobile si ouvert
-        if (mobileMenu) {
-          mobileMenu.classList.remove("mobile-menu-open");
-          if (menuToggle) menuToggle.setAttribute("aria-expanded", "false");
-          if (pageBody) pageBody.classList.remove("mobile-menu-active");
-        }
+        closeMobileMenu();
+        setupMenuGroupListeners();
       }
     } catch (error) {
       console.error("Navigation error:", error);
@@ -130,6 +173,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Gestion des clics sur les liens
   document.addEventListener("click", (e) => {
+    const toggleButton = e.target.closest("[data-menu-toggle]");
+    if (toggleButton) {
+      const { mobileMenu } = getMenuElements();
+      if (!mobileMenu) return;
+      const isOpen = mobileMenu.classList.toggle("mobile-menu-open");
+      toggleButton.setAttribute("aria-expanded", String(isOpen));
+      if (pageBody) {
+        pageBody.classList.toggle("mobile-menu-active", isOpen);
+      }
+      return;
+    }
+
     const link = e.target.closest("a");
     if (!link) return;
 
@@ -143,10 +198,9 @@ document.addEventListener("DOMContentLoaded", () => {
         dropdown.style.display = "none";
 
         // S'assurer que le menu mobile se ferme aussi
+        const { mobileMenu } = getMenuElements();
         if (mobileMenu && mobileMenu.classList.contains("mobile-menu-open")) {
-          mobileMenu.classList.remove("mobile-menu-open");
-          if (menuToggle) menuToggle.setAttribute("aria-expanded", "false");
-          if (pageBody) pageBody.classList.remove("mobile-menu-active");
+          closeMobileMenu();
         }
       }
     }
@@ -201,36 +255,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // Toggle du Menu Mobile
-  if (menuToggle && mobileMenu) {
-    menuToggle.addEventListener("click", () => {
-      const isOpen = mobileMenu.classList.toggle("mobile-menu-open");
-      menuToggle.setAttribute("aria-expanded", String(isOpen));
-      if (pageBody) {
-        pageBody.classList.toggle("mobile-menu-active", isOpen);
-      }
-    });
-  }
-
-  // Réactiver le sous-menu au mouseleave sur desktop
-  const menuGroup = document.querySelector(".group");
-  if (menuGroup) {
-    const handleMouseLeave = () => {
-      const dropdown = menuGroup.querySelector(".group-hover\\:block, [class*='group-hover:block']");
-      if (dropdown) {
-        dropdown.classList.remove("force-hidden");
-        dropdown.style.removeProperty("display");
-      }
-    };
-    menuGroup.addEventListener("mouseenter", handleMouseLeave);
-    menuGroup.addEventListener("mouseleave", handleMouseLeave);
-    document.addEventListener("mousedown", (e) => {
-      if (!menuGroup.contains(e.target)) {
-        handleMouseLeave();
-      }
-    });
-  }
-
   // Bouton de retour en haut
   const scrollTopButton = document.querySelector("[data-scroll-top]");
   const toggleScrollTop = () => {
@@ -248,4 +272,5 @@ document.addEventListener("DOMContentLoaded", () => {
   // Initialisations
   initSwiper();
   updateActiveLinks(window.location.pathname);
+  setupMenuGroupListeners();
 });
