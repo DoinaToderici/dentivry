@@ -225,6 +225,8 @@ document.addEventListener("DOMContentLoaded", () => {
           if (targetElement) {
             smoothScrollTo(targetElement);
           }
+          // Fermer le menu mobile après un clic sur une ancre de la page courante
+          closeMobileMenu();
         } else {
           // Page différente avec ancre, laisser la navigation classique ou gérer via handleNavigation
           // Pour simplifier le SPA avec ancre :
