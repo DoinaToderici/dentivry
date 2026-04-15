@@ -112,6 +112,61 @@ document.addEventListener("DOMContentLoaded", () => {
     menuGroup.dataset.menuBound = "true";
   };
 
+  const initHeroVideo = () => {
+    const heroVideo = document.querySelector("[data-hero-video]");
+    const heroPoster = document.querySelector("[data-hero-poster]");
+    if (!heroVideo || !heroPoster || heroVideo.dataset.heroBound === "true") return;
+
+    const showVideo = () => {
+      heroVideo.classList.remove("opacity-0");
+      heroVideo.classList.add("opacity-100");
+      heroPoster.classList.add("opacity-0", "pointer-events-none");
+    };
+
+    const showPoster = () => {
+      heroVideo.classList.remove("opacity-100");
+      heroVideo.classList.add("opacity-0");
+      heroPoster.classList.remove("opacity-0", "pointer-events-none");
+    };
+
+    const tryPlay = () => {
+      heroVideo.muted = true;
+      heroVideo.playsInline = true;
+      const playPromise = heroVideo.play();
+      if (playPromise && typeof playPromise.catch === "function") {
+        playPromise.catch(() => {
+          showPoster();
+        });
+      }
+    };
+
+    showPoster();
+    if (!heroVideo.paused && heroVideo.readyState >= 2) {
+      showVideo();
+    } else {
+      tryPlay();
+    }
+
+    heroVideo.addEventListener("playing", showVideo);
+    heroVideo.addEventListener("loadeddata", tryPlay);
+    heroVideo.addEventListener("canplay", tryPlay);
+    heroVideo.addEventListener("error", showPoster);
+
+    const resumeOnUserAction = () => {
+      if (heroVideo.paused) {
+        tryPlay();
+      }
+      window.removeEventListener("pointerdown", resumeOnUserAction);
+      window.removeEventListener("touchstart", resumeOnUserAction);
+      window.removeEventListener("keydown", resumeOnUserAction);
+    };
+
+    window.addEventListener("pointerdown", resumeOnUserAction, { once: true });
+    window.addEventListener("touchstart", resumeOnUserAction, { once: true });
+    window.addEventListener("keydown", resumeOnUserAction, { once: true });
+    heroVideo.dataset.heroBound = "true";
+  };
+
   const handleNavigation = async (url, pushState = true) => {
     try {
       // Masquer le menu déroulant avant la navigation
@@ -153,6 +208,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         updateActiveLinks(url);
         initSwiper();
+        initHeroVideo();
         // window.scrollTo(0, 0); // Commenté pour permettre le scroll vers l'ancre si nécessaire
         if (!url.includes("#")) {
           window.scrollTo(0, 0);
@@ -275,4 +331,5 @@ document.addEventListener("DOMContentLoaded", () => {
   initSwiper();
   updateActiveLinks(window.location.pathname);
   setupMenuGroupListeners();
+  initHeroVideo();
 });
